@@ -4,7 +4,7 @@ import { auth } from '$lib/server/auth';
 import { APIError } from 'better-auth/api';
 
 export const load: PageServerLoad = ({ locals }) => {
-	if (locals.user) redirect(302, '/');
+	if (locals.user) redirect(302, '/admin');
 	return {};
 };
 
@@ -16,7 +16,7 @@ export const actions: Actions = {
 
 		try {
 			await auth.api.signInEmail({
-				body: { email, password, callbackURL: '/' }
+				body: { email, password, callbackURL: '/admin' }
 			});
 		} catch (error) {
 			if (error instanceof APIError) {
@@ -25,6 +25,6 @@ export const actions: Actions = {
 			return fail(500, { message: 'Unexpected error' });
 		}
 
-		redirect(302, '/');
+		redirect(302, '/admin');
 	}
 };

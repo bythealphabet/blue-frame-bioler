@@ -10,7 +10,7 @@
 			<h1>Welcome back, {user.name}</h1>
 			<p>Manage your profile and explore other members.</p>
 			<div class="hero-actions">
-				<a href="/users/{user.id}" class="btn btn--primary">My Profile</a>
+				<a href="/(admin)/users/{user.id}" class="btn btn--primary">My Profile</a>
 				<a href="/users" class="btn btn--outline">Browse Users</a>
 			</div>
 		{:else}

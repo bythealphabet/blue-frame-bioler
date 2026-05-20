@@ -1,19 +1,23 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import type { ActionData } from './$types';
+	import type { ActionData } from '../../../../.svelte-kit/types/src/routes';
 
 	let { form }: { form: ActionData } = $props();
 </script>
 
 <main class="auth-page">
 	<div class="auth-card">
-		<h1>Sign In</h1>
+		<h1>Create Account</h1>
 
 		{#if form?.message}
 			<p class="alert alert--error">{form.message}</p>
 		{/if}
 
 		<form method="POST" use:enhance>
+			<div class="form-field">
+				<label for="name">Name</label>
+				<input id="name" name="name" type="text" required autocomplete="name" />
+			</div>
 			<div class="form-field">
 				<label for="email">Email</label>
 				<input id="email" name="email" type="email" required autocomplete="email" />
@@ -25,13 +29,14 @@
 					name="password"
 					type="password"
 					required
-					autocomplete="current-password"
+					autocomplete="new-password"
+					minlength="8"
 				/>
 			</div>
-			<button type="submit" class="btn btn--primary submit-btn">Sign In</button>
+			<button type="submit" class="btn btn--primary submit-btn">Create Account</button>
 		</form>
 
-		<p class="auth-footer">Don't have an account? <a href="/signup">Sign Up</a></p>
+		<p class="auth-footer">Already have an account? <a href="/signin">Sign In</a></p>
 	</div>
 </main>
 

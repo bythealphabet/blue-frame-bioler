@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { PageData } from './$types';
+	import type { PageData } from '../../../../.svelte-kit/types/src/routes';
 	// import { page } from '$app/state';
 
 	let { data }: { data: PageData } = $props();
@@ -19,7 +19,7 @@
 		<ul class="user-grid" role="list">
 			{#each data.users as user (user.id)}
 				<li>
-					<a href="/users/{user.id}" class="user-card">
+					<a href="/(admin)/users/{user.id}" class="user-card">
 						<div class="user-avatar">
 							{#if user.image}
 								<img src={user.image} alt="{user.name}'s avatar" />

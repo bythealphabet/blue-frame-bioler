@@ -1,8 +1,8 @@
 import { fail, redirect } from '@sveltejs/kit';
-import type { Actions, PageServerLoad } from './$types';
-import { auth } from '$lib/server/auth';
+import type { Actions, PageServerLoad } from '../../../../.svelte-kit/types/src/routes';
+import { auth } from 'src/lib/server/auth';
 import { APIError } from 'better-auth/api';
-import { getUserByEmail } from '$lib/server/repositories/user';
+import { getUserByEmail } from 'src/lib/server/repositories/user';
 
 export const load: PageServerLoad = ({ locals }) => {
 	if (locals.user) redirect(302, '/');

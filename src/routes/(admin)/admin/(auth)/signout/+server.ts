@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
-import type { RequestHandler } from './$types';
-import { auth } from '$lib/server/auth';
+import type { RequestHandler } from '../../../../../../.svelte-kit/types/src/routes';
+import { auth } from 'src/lib/server/auth';
 
 export const POST: RequestHandler = async (event) => {
 	console.log('event:', event);

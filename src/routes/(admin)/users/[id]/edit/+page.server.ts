@@ -1,8 +1,8 @@
 import { error, fail, redirect } from '@sveltejs/kit';
-import type { Actions, PageServerLoad } from './$types';
-import { auth } from '$lib/server/auth';
+import type { Actions, PageServerLoad } from '../../../../../../.svelte-kit/types/src/routes';
+import { auth } from 'src/lib/server/auth';
 import { APIError } from 'better-auth/api';
-import { getUser, deleteUserById } from '$lib/server/repositories/user';
+import { getUser, deleteUserById } from 'src/lib/server/repositories/user';
 
 export const load: PageServerLoad = async ({ params, locals }) => {
 	if (!locals.user) redirect(302, '/signin');

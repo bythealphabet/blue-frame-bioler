@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import type { PageData } from './$types';
+	import type { PageData } from '../../../../../.svelte-kit/types/src/routes';
 
 	let { data }: { data: PageData } = $props();
 
@@ -32,7 +32,7 @@
 
 		{#if isOwnProfile}
 			<div class="profile-actions">
-				<a href="/users/{data.profile.id}/edit" class="btn btn--outline">Edit Profile</a>
+				<a href="/(admin)/users/{data.profile.id}/edit" class="btn btn--outline">Edit Profile</a>
 			</div>
 		{/if}
 	</div>

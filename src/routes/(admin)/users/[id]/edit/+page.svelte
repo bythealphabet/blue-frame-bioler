@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import type { ActionData, PageData } from './$types';
+	import type { ActionData, PageData } from '../../../../../../.svelte-kit/types/src/routes';
 
 	let { data, form }: { data: PageData; form: ActionData } = $props();
 
@@ -11,7 +11,7 @@
 	<div class="edit-card">
 		<header class="edit-header">
 			<h1>Edit Profile</h1>
-			<a href="/users/{data.profile.id}" class="btn btn--outline">Cancel</a>
+			<a href="/(admin)/users/{data.profile.id}" class="btn btn--outline">Cancel</a>
 		</header>
 
 		{#if form?.message}
